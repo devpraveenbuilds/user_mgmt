@@ -1,0 +1,18 @@
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background-color: rgb(239, 241, 240);
+    
+}
+.login-container{
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    width : auto;
+    border :1px solid green;
+    border-radius: 15px;
+    padding: 10px;
+    background: rgba(227, 230, 227, 0.1); /* Green background with 30% opacity */
+}
+

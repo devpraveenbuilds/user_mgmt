@@ -1,0 +1,34 @@
+.create-user-container {
+
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+
+    max-width: 500px;
+
+}
+
+.create-user-container form {
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+}
+
+.create-user-container input,
+.create-user-container select {
+
+    padding: 12px;
+
+}
+
+.create-user-container button {
+
+    padding: 12px;
+    background-color: #1e293b;
+    color: white;
+    border: none;
+    cursor: pointer;
+
+}
