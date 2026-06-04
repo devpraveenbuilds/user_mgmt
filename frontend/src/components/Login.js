@@ -1,85 +1,78 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import "../styles/login.css"
+import React, { useState } from "react";
 
-// function Login() {
+import axios from "axios";
+
+import "../styles/Login.css";
+
 function Login({ setIsLoggedIn }) {
-    const [user_name, setUserName] = useState('');
-    const [pass_word, setPassword] = useState('');
+  const [user_name, setUserName] = useState("");
 
-    const handleLogin = async (e) => {
+  const [pass_word, setPassword] = useState("");
 
-        e.preventDefault();
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
-        try {
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/auth/login",
 
-            const response = await axios.post(
-                'http://localhost:5000/auth/login',
-                {
-                    user_name,
-                    pass_word
-                }
-            );
+        {
+          user_name,
+          pass_word,
+        },
+      );
 
-            alert(response.data.message);
-              setIsLoggedIn(true);
+      localStorage.setItem("isLoggedIn", "true");
 
-            console.log(response.data.user);
+      setIsLoggedIn(true);
 
-        } catch (error) {
+      alert(response.data.message);
+    } catch (error) {
+      if (error.response) {
+        alert(error.response.data.message);
+      } else {
+        alert("Server Error");
+      }
+    }
+  };
 
-            if (error.response) {
-                alert(error.response.data.message);
-            } else {
-                alert('Server Error');
-            }
+  return (
+    <div className="login-page">
+      {/* RIGHT SECTION */}
 
-        }
+      <div className="login-right">
+        <div className="login-card">
+          <h2>Welcome back!</h2>
 
-    };
+          <p>Please enter your details.</p>
 
-    return (
+          <form onSubmit={handleLogin}>
+            <div className="form-group">
+              <label>Username</label>
 
-        <div class='login-container'>
+              <input
+                type="text"
+                value={user_name}
+                onChange={(e) => setUserName(e.target.value)}
+              />
+            </div>
 
-            <h2>Login</h2>
+            <div className="form-group">
+              <label>Password</label>
 
-            <form onSubmit={handleLogin}>
+              <input
+                type="password"
+                value={pass_word}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
 
-                <div>
-                    <label>Username:</label>
-                    <br />
-
-                    <input
-                        type="text"
-                        value={user_name}
-                        onChange={(e) => setUserName(e.target.value)}
-                    />
-                </div>
-
-                <br />
-
-                <div>
-                    <label>Password:</label>
-                    <br />
-
-                    <input
-                        type="password"
-                        value={pass_word}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                </div>
-
-                <br />
-
-                <button type="submit">
-                    Login
-                </button>
-
-            </form>
-
+            <button type="submit">Log in</button>
+          </form>
         </div>
-    );
+      </div>
+    </div>
+  );
 }
 
 export default Login;

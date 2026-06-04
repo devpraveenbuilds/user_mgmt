@@ -6,6 +6,7 @@ import '../styles/Sidebar.css';
 function Sidebar({ setIsLoggedIn }) {
 
     const handleLogout = () => {
+        localStorage.removeItem('isLoggedIn');
         setIsLoggedIn(false);
     };
 
